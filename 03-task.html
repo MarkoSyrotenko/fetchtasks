@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 03</title>
+    <style>
+        #output{
+            display: grid;
+            grid-template-columns: 20% 20% 20% 20%;
+        }
+        .image img{
+            max-width: 100%;
+            height: auto;
+        }
+        .image{
+            margin-left: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="output"></div>
+    <script>
+        /*
+        Задание:
+        Напишите сценарий, который при загрузке страницы выполнит GET запрос на https://jsonplaceholder.typicode.com/photos
+        и выведет на странице все изображения в виде <img>, которые будут получены в ответе.
+        */
+        let output = document.querySelector("#output");
+        let url = "https://jsonplaceholder.typicode.com/photos";
+
+        // обрабатываем ответ как JSON
+        fetch(url)
+            .then(response => response.json())      // десериализует объект из ответа в JSON формате
+            .then(json => {
+                
+                for (let i = 0; i < json.length; i++)
+                {
+                    let div = document.createElement("div");
+                    div.classList.add("image");
+                    let img = document.createElement("img");
+                    img.src=json[i].url;
+                    div.append(img);
+                    output.append(div);
+                }
+            });
+    </script>
+</body>
+
+</html>
